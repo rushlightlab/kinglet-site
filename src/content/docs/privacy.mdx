@@ -30,8 +30,11 @@ a remote libSQL/Turso database if you point `KINGLET_DB_PATH` at one (see
 | Delivery history      | Recent notification attempts: channel, event type, subject, status, sanitized error     | Pruned daily to `30` days and capped at `1,000` rows                          |
 
 The web UI signs you in with a session cookie set by your own server and keeps
-local preferences (selected project, saved searches, table page size) in your
-browser's `localStorage`. It loads no third-party scripts, fonts, or trackers.
+local preferences (selected project, saved searches, table page size, and log
+view settings such as time window, refresh rate, live, and follow) in your
+browser's `localStorage`. Signing out clears the selected project, saved
+searches, and log view settings. Kinglet loads no third-party scripts, fonts, or
+trackers.
 
 ## What leaves your server
 
