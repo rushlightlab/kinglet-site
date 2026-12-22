@@ -55,6 +55,17 @@ to check the first three items.
 
 ### API and auth
 
+- **Generated admin passwords and `admin-password.txt` are gone.** Kinglet no
+  longer generates a bootstrap password or defaults the admin email to
+  `admin@kinglet.local`. On a fresh database with zero users, the UI shows a
+  first-run setup screen instead. On an existing database that has users but no
+  active administrator, public setup stays closed.
+
+  _Fix:_ for automated or public deployments, set **both** `KINGLET_ADMIN_EMAIL`
+  and `KINGLET_ADMIN_PASSWORD` before first boot (or to recover admin access on
+  an existing database). Setting only one variable logs a warning and does not
+  bootstrap an account.
+
 - **Only four `/api/auth/*` routes are served:** `sign-in/email`, `sign-out`,
   `get-session`, and `change-password`. Every other Better Auth path, including
   `ok`, `list-sessions`, `revoke-session(s)`, `update-user`, and the remaining

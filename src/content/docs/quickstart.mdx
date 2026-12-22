@@ -23,11 +23,9 @@ docker run -d --name kinglet \
   ghcr.io/rushlightlab/kinglet:0.5.0
 ```
 
-Open `http://localhost:8080`. Read the generated admin password with:
-
-```bash
-docker exec kinglet cat /data/admin-password.txt
-```
+Open `http://localhost:8080`. On first boot the UI shows a setup screen where
+you create the administrator account. Set both `KINGLET_ADMIN_EMAIL` and
+`KINGLET_ADMIN_PASSWORD` to create it at boot instead.
 
 Full guide: [Docker](/deploy/docker/).
 
@@ -54,10 +52,10 @@ volumes:
 
 ```bash
 docker compose up -d
-docker compose exec kinglet cat /data/admin-password.txt
 ```
 
-Open `http://localhost:8080`. For HTTPS with Caddy, see
+Open `http://localhost:8080`. On first boot the UI shows a setup screen where
+you create the administrator account. For HTTPS with Caddy, see
 [Docker Compose](/deploy/docker-compose/#https-with-caddy).
 
 </TabItem>
@@ -73,8 +71,9 @@ Open `http://localhost:8080`. For HTTPS with Caddy, see
 3. In **Domains**, add your domain with container port `3000`, HTTPS on, and
    **Let's Encrypt**.
 
-4. Click **Deploy** and open `https://<your-domain>`. The generated admin
-   password is in the service logs.
+4. Click **Deploy** and open `https://<your-domain>`. On first boot, create the
+   administrator on the setup screen (or set both `KINGLET_ADMIN_EMAIL` and
+   `KINGLET_ADMIN_PASSWORD` before deploying to create it at boot).
 
 </Steps>
 
@@ -97,8 +96,9 @@ Then set `KINGLET_TRUSTED_PROXIES` to Traefik's address as shown in
 
 5. In **Domains**, add `https://<your-domain>:3000`.
 
-6. Click **Deploy** and open `https://<your-domain>`. The generated admin
-   password is in the application logs.
+6. Click **Deploy** and open `https://<your-domain>`. On first boot, create the
+   administrator on the setup screen (or set both `KINGLET_ADMIN_EMAIL` and
+   `KINGLET_ADMIN_PASSWORD` before deploying to create it at boot).
 
 </Steps>
 
@@ -113,10 +113,10 @@ git clone https://github.com/rushlightlab/kinglet.git
 cd kinglet
 cp .env.example .env
 docker compose up -d --build
-docker compose exec kinglet cat /data/admin-password.txt
 ```
 
-Open `http://localhost:8080`. For the development servers instead, see
+Open `http://localhost:8080`. On first boot the UI shows a setup screen where
+you create the administrator account. For the development servers instead, see
 [Build from source](/deploy/build-from-source/#development-servers).
 
 </TabItem>
@@ -124,9 +124,11 @@ Open `http://localhost:8080`. For the development servers instead, see
 
 ## 2. Sign in
 
-Sign in as `admin@kinglet.local` with the generated password, or with the
-`KINGLET_ADMIN_EMAIL` / `KINGLET_ADMIN_PASSWORD` you set before the first boot.
-Store the password somewhere safe and delete `/data/admin-password.txt`.
+On first boot, create the administrator account on the setup screen: email,
+optional name, and a password of at least 12 characters with an uppercase
+letter, a lowercase letter, and a number. Alternatively, set
+`KINGLET_ADMIN_EMAIL` and `KINGLET_ADMIN_PASSWORD` before the first boot and
+Kinglet creates that administrator at boot. Store the password somewhere safe.
 
 ## 3. Send your first event
 

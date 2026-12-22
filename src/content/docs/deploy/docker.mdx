@@ -25,12 +25,10 @@ docker run -d --name kinglet \
   ghcr.io/rushlightlab/kinglet:0.5.0
 ```
 
-Open `http://localhost:8080` and sign in as `admin@kinglet.local`. If you did not
-set `KINGLET_ADMIN_PASSWORD`, read the generated password:
-
-```bash
-docker exec kinglet cat /data/admin-password.txt
-```
+Open `http://localhost:8080`. On first boot the UI shows a setup screen where
+you create the administrator account. To create it automatically at boot
+instead, set both `KINGLET_ADMIN_EMAIL` and `KINGLET_ADMIN_PASSWORD` before the
+first start; setting only one falls back to the setup screen.
 
 `127.0.0.1:8080` keeps the port on loopback. Drop the `127.0.0.1:` prefix only if
 other machines must reach the container directly, and never without TLS in
@@ -87,10 +85,11 @@ Migrations run on boot. Read the [changelog](/changelog/) and the
 
 - **Sign-in returns `403 INVALID_ORIGIN`.** `KINGLET_BASE_URL` does not match the
   origin in the browser. Fix it and recreate the container.
-- **No `admin-password.txt`.** A password is generated only when no
-  administrator exists and `KINGLET_ADMIN_PASSWORD` is unset, and the file is
-  written only for a local database. Check `docker logs kinglet` from the first
-  boot.
+- **The UI shows a first-run setup screen.** No administrator exists yet. Create
+  the first administrator there, or set both `KINGLET_ADMIN_EMAIL` and
+  `KINGLET_ADMIN_PASSWORD` and recreate the container to create it at boot.
+  Check `docker logs kinglet` for the `First run` or `Admin` banner line from the
+  first boot.
 - **`address already in use`.** Something else holds host port 8080. Map a
   free port, such as `-p 127.0.0.1:18080:3000`, and update `KINGLET_BASE_URL`.
 - **The container is `unhealthy`.** The image checks `/healthz` every 30 seconds.

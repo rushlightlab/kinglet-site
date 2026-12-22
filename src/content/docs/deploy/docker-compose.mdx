@@ -53,8 +53,11 @@ Start it:
 docker compose up -d
 ```
 
-If you left the admin password unset, read the generated one with
-`docker compose exec kinglet cat /data/admin-password.txt`.
+Open `http://localhost:8080`. On first boot the UI shows a setup screen where
+you create the administrator account. To skip it — recommended before exposing a
+public instance so nobody else can claim setup first — set both
+`KINGLET_ADMIN_EMAIL` and `KINGLET_ADMIN_PASSWORD` in `.env` before starting;
+the administrator is then created at boot.
 
 The port is bound to loopback. To serve the public, put a TLS proxy in front, or
 use the Caddy sample below. The container runs as UID `1000` (`node`), so if you
@@ -103,14 +106,14 @@ address and `KINGLET_TRUSTED_PROXIES` with it.
 
 ## Environment variables
 
-| Variable                                         | Notes                                                                             |
-| ------------------------------------------------ | --------------------------------------------------------------------------------- |
-| `KINGLET_BASE_URL`                               | Exact public origin. The TLS sample refuses to start without it.                  |
-| `KINGLET_DOMAIN`                                 | TLS sample only: the hostname Caddy serves and requests a certificate for.        |
-| `KINGLET_ADMIN_EMAIL` / `KINGLET_ADMIN_PASSWORD` | Used only while no administrator exists.                                          |
-| `BETTER_AUTH_SECRET`                             | Optional on one instance; generated in `/data` otherwise.                         |
-| `KINGLET_SECRET_KEY`                             | Encrypts channel secrets; needed to add notification channels.                    |
-| `KINGLET_TRUSTED_PROXIES`                        | Empty without a proxy; the proxy's `/32` with one. Set already in the TLS sample. |
+| Variable                                         | Notes                                                                                                                                                                   |
+| ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `KINGLET_BASE_URL`                               | Exact public origin. The TLS sample refuses to start without it.                                                                                                        |
+| `KINGLET_DOMAIN`                                 | TLS sample only: the hostname Caddy serves and requests a certificate for.                                                                                              |
+| `KINGLET_ADMIN_EMAIL` / `KINGLET_ADMIN_PASSWORD` | Both required to create the first administrator at boot; leave both unset to use the setup screen on an empty database. Used only while no active administrator exists. |
+| `BETTER_AUTH_SECRET`                             | Optional on one instance; generated in `/data` otherwise.                                                                                                               |
+| `KINGLET_SECRET_KEY`                             | Encrypts channel secrets; needed to add notification channels.                                                                                                          |
+| `KINGLET_TRUSTED_PROXIES`                        | Empty without a proxy; the proxy's `/32` with one. Set already in the TLS sample.                                                                                       |
 
 See the [configuration reference](/self-hosting/#configuration) for retention,
 caps, search, and S3 backups.
