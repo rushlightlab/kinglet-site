@@ -7,7 +7,7 @@ import "../styles/landing.css";
 import releases from "../data/releases.json";
 import dashboardPreview from "../assets/dashboard-preview.png";
 
-const latestVersion = releases.latest?.version ?? "0.5.0";
+const latestVersion = releases.latest?.version ?? "0.6.0";
 ---
 
 <!doctype html>
@@ -34,17 +34,17 @@ const latestVersion = releases.latest?.version ?? "0.5.0";
     <header
       id="siteHeader"
       class="site-header fixed top-0 left-0 w-full z-50"
-      style="position: fixed; top: 0; left: 0; width: 100%; z-index: 50;"
+      style="position: fixed; top: 0; left: 0; width: 100%; z-index: 50"
     >
       <div
         class="wrap"
-        style="display: flex; align-items: center; justify-content: space-between; height: 72px;"
+        style="display: flex; align-items: center; justify-content: space-between; height: 72px"
       >
         <a
           href="/"
           class="brand"
           aria-label="Kinglet home"
-          style="display: inline-flex; align-items: center; gap: 10px;"
+          style="display: inline-flex; align-items: center; gap: 10px"
         >
           <svg viewBox="5 -2 88 88" width="20" height="20" aria-hidden="true">
             <path
@@ -58,7 +58,7 @@ const latestVersion = releases.latest?.version ?? "0.5.0";
         <nav
           class="hidden-md"
           aria-label="Main navigation"
-          style="display: flex; align-items: center; gap: 4px;"
+          style="display: flex; align-items: center; gap: 4px"
         >
           <a href="/overview/" class="nav-link">
             /overview
@@ -76,7 +76,7 @@ const latestVersion = releases.latest?.version ?? "0.5.0";
             /storage
           </a>
         </nav>
-        <div style="display: flex; align-items: center; gap: 12px;">
+        <div style="display: flex; align-items: center; gap: 12px">
           <a
             href="https://github.com/rushlightlab/kinglet"
             target="_blank"
@@ -94,21 +94,21 @@ const latestVersion = releases.latest?.version ?? "0.5.0";
 
     <main>
       <!-- ============ HERO ============ -->
-      <section class="relative" style="padding: 132px 0 80px;">
+      <section class="relative" style="padding: 132px 0 80px">
         <div class="wrap">
           <div
             class="hero-grid"
-            style="display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center;"
+            style="display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center"
           >
             <!-- hero copy -->
-            <div style="position: relative; z-index: 10;">
-              <div class="hero-reveal" style="--d:.05s; display: inline-flex;">
+            <div style="position: relative; z-index: 10">
+              <div class="hero-reveal" style="--d: 0.05s; display: inline-flex">
                 <a
                   href="/changelog/"
                   class="eyebrow"
                   aria-label="View the changelog"
                   title="Changelog"
-                  style="display: inline-flex; align-items: center; gap: 10px;"
+                  style="display: inline-flex; align-items: center; gap: 10px"
                 >
                   <span class="live-dot" aria-hidden="true"></span>
                   <span>v{latestVersion}</span>
@@ -122,11 +122,18 @@ const latestVersion = releases.latest?.version ?? "0.5.0";
 
               <h1
                 class="hero-reveal"
-                style="font-family: var(--display); font-weight: 700; line-height: 0.95; margin: 28px 0 0; font-size: clamp(3.1rem, 7.4vw, 5.9rem); letter-spacing: -0.02em;"
+                style="
+                  font-family: var(--display);
+                  font-weight: 700;
+                  line-height: 0.95;
+                  margin: 28px 0 0;
+                  font-size: clamp(3.1rem, 7.4vw, 5.9rem);
+                  letter-spacing: -0.02em;
+                "
               >
                 Your logs.
                 <br />
-                <span style="position: relative; display: inline-block;">
+                <span style="position: relative; display: inline-block">
                   Your rules<span class="accent-underline" aria-hidden="true"></span>
                 </span>
                 <span style="color: var(--gold)">.</span>
@@ -134,7 +141,14 @@ const latestVersion = releases.latest?.version ?? "0.5.0";
 
               <p
                 class="hero-reveal"
-                style="--d:.2s; margin: 28px 0 0; max-width: 36ch; font-size: 15px; line-height: 1.7; color: var(--muted);"
+                style="
+                  --d: 0.2s;
+                  margin: 28px 0 0;
+                  max-width: 36ch;
+                  font-size: 15px;
+                  line-height: 1.7;
+                  color: var(--muted);
+                "
               >
                 Send logs from anything that can POST. Kinglet keeps them in one SQLite database and
                 gives you a live-tailing UI with substring search — all in one small container.
@@ -142,7 +156,7 @@ const latestVersion = releases.latest?.version ?? "0.5.0";
 
               <div
                 class="hero-reveal"
-                style="--d:.28s; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px;"
+                style="--d: 0.28s; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px"
               >
                 <a href="/quickstart/" class="btn-primary">
                   Install Kinglet <span aria-hidden="true">↗</span>
@@ -152,8 +166,19 @@ const latestVersion = releases.latest?.version ?? "0.5.0";
                 </a>
               </div>
 
-              <div class="hero-reveal" style="--d:.36s; margin-top: 40px; max-width: 460px;">
-                <div style="display: flex; align-items: center; gap: 8px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.22em; color: var(--faint); margin-bottom: 8px;">
+              <div class="hero-reveal" style="--d: 0.36s; margin-top: 40px; max-width: 460px">
+                <div
+                  style="
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    font-size: 10px;
+                    text-transform: uppercase;
+                    letter-spacing: 0.22em;
+                    color: var(--faint);
+                    margin-bottom: 8px;
+                  "
+                >
                   <span style="color: var(--gold)">$</span> one container, no services to wire
                 </div>
                 <div class="cmd-bar cmd-bar-stack">
@@ -173,34 +198,42 @@ const latestVersion = releases.latest?.version ?? "0.5.0";
 
               <div
                 class="hero-reveal"
-                style="--d:.44s; display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 32px; font-size: 11px; color: var(--faint);"
+                style="
+                  --d: 0.44s;
+                  display: flex;
+                  flex-wrap: wrap;
+                  gap: 10px 24px;
+                  margin-top: 32px;
+                  font-size: 11px;
+                  color: var(--faint);
+                "
               >
-                <span style="display: flex; align-items: center; gap: 8px;">
+                <span style="display: flex; align-items: center; gap: 8px">
                   <span class="tick">✓</span> one container, one database
                 </span>
-                <span style="display: flex; align-items: center; gap: 8px;">
+                <span style="display: flex; align-items: center; gap: 8px">
                   <span class="tick">✓</span> ~200 MB idle RAM
                 </span>
-                <span style="display: flex; align-items: center; gap: 8px;">
+                <span style="display: flex; align-items: center; gap: 8px">
                   <span class="tick">✓</span> no external services
                 </span>
               </div>
             </div>
 
             <!-- hero product mockup -->
-            <div class="hero-visual hero-reveal" style="--d:.3s; position: relative;">
+            <div class="hero-visual hero-reveal" style="--d: 0.3s; position: relative">
               <div class="visual-glow" aria-hidden="true"></div>
 
               <div
                 class="float-chip"
-                style="position: absolute; top: -20px; left: -8px; z-index: 20;"
+                style="position: absolute; top: -20px; left: -8px; z-index: 20"
               >
                 <span class="float-chip-dot" aria-hidden="true"></span>
                 <span style="color: var(--faint)">monitor fired</span>
-                <span style="color: var(--gold); font-weight: 600;">→ discord ✓</span>
+                <span style="color: var(--gold); font-weight: 600">→ discord ✓</span>
               </div>
 
-              <div class="window" style="position: relative; z-index: 10;">
+              <div class="window" style="position: relative; z-index: 10">
                 <a
                   class="dashboard-link"
                   href={dashboardPreview.src}
@@ -223,11 +256,11 @@ const latestVersion = releases.latest?.version ?? "0.5.0";
 
               <div
                 class="float-chip float-chip-2"
-                style="position: absolute; bottom: -20px; right: -8px; z-index: 20;"
+                style="position: absolute; bottom: -20px; right: -8px; z-index: 20"
               >
                 <span class="float-chip-dot gold" aria-hidden="true"></span>
                 <span style="color: var(--faint)">search "timeout"</span>
-                <span style="color: var(--gold); font-weight: 600;">3 hits</span>
+                <span style="color: var(--gold); font-weight: 600">3 hits</span>
               </div>
             </div>
           </div>
@@ -235,136 +268,229 @@ const latestVersion = releases.latest?.version ?? "0.5.0";
       </section>
 
       <!-- ============ FEATURES / BENTO ============ -->
-      <section id="features" class="relative" style="padding: 96px 0;">
+      <section id="features" class="relative" style="padding: 96px 0">
         <div class="wrap">
           <div
             class="reveal"
-            style="display: flex; flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 56px; flex-wrap: wrap;"
+            style="
+              display: flex;
+              flex-direction: row;
+              align-items: flex-end;
+              justify-content: space-between;
+              gap: 24px;
+              margin-bottom: 56px;
+              flex-wrap: wrap;
+            "
           >
             <div>
               <div class="section-kicker">
                 <span style="color: var(--gold)">01</span> / capabilities
               </div>
-              <h2 style="font-family: var(--display); font-weight: 700; font-size: clamp(2rem, 4.5vw, 3.4rem); line-height: 1.15; margin: 16px 0 0;">
+              <h2
+                style="
+                  font-family: var(--display);
+                  font-weight: 700;
+                  font-size: clamp(2rem, 4.5vw, 3.4rem);
+                  line-height: 1.15;
+                  margin: 16px 0 0;
+                "
+              >
                 Built for the way
                 <br />
                 logs actually flow.
               </h2>
             </div>
-            <p style="font-size: 13px; color: var(--muted); max-width: 22rem; line-height: 1.7; margin: 0;">
+            <p
+              style="
+                font-size: 13px;
+                color: var(--muted);
+                max-width: 22rem;
+                line-height: 1.7;
+                margin: 0;
+              "
+            >
               Not another heavy observability stack. Kinglet is the single container that catches
               everything your apps throw — and makes it searchable.
             </p>
           </div>
 
           <div class="bento">
-            <article class="bento-card bento-lg reveal" style="--d:.05s">
+            <article class="bento-card bento-lg reveal" style="--d: 0.05s">
               <div class="feature-tag">SEARCH THAT UNDERSTANDS SUBSTRINGS</div>
-              <h3 style="font-family: var(--display); font-size: 24px; font-weight: 600; margin: 16px 0 0;">
+              <h3
+                style="
+                  font-family: var(--display);
+                  font-size: 24px;
+                  font-weight: 600;
+                  margin: 16px 0 0;
+                "
+              >
                 "timeout" finds connection
                 <wbr />
                 timeout
                 <wbr />
                 error.
               </h3>
-              <p style="font-size: 13px; color: var(--muted); margin-top: 12px; max-width: 28rem; line-height: 1.7;">
+              <p
+                style="
+                  font-size: 13px;
+                  color: var(--muted);
+                  margin-top: 12px;
+                  max-width: 28rem;
+                  line-height: 1.7;
+                "
+              >
                 SQLite FTS5 with a trigram tokenizer, so you search the way you think — any
                 fragment, any position, instantly. Drag the histogram to zoom into the moment things
                 broke.
               </p>
               <div class="histo" aria-hidden="true">
                 <div class="histo-row">
-                  <span class="h-bar" style="width: 96%; height: 100%;"></span>
+                  <span class="h-bar" style="width: 96%; height: 100%"></span>
                 </div>
                 <div class="histo-row">
-                  <span class="h-bright" style="width: 42%; height: 72%;"></span>
-                  <span class="h-bar" style="width: 28%; margin-left: 2%; height: 62%;"></span>
+                  <span class="h-bright" style="width: 42%; height: 72%"></span>
+                  <span class="h-bar" style="width: 28%; margin-left: 2%; height: 62%"></span>
                 </div>
                 <div class="histo-row">
-                  <span class="h-bar" style="width: 18%; margin-left: 4%; height: 48%;"></span>
-                  <span class="h-coral" style="width: 10%; margin-left: 4%; height: 88%;"></span>
-                  <span class="h-bright" style="width: 34%; margin-left: 4%; height: 66%;"></span>
+                  <span class="h-bar" style="width: 18%; margin-left: 4%; height: 48%"></span>
+                  <span class="h-coral" style="width: 10%; margin-left: 4%; height: 88%"></span>
+                  <span class="h-bright" style="width: 34%; margin-left: 4%; height: 66%"></span>
                 </div>
                 <div class="histo-row">
-                  <span class="h-bright" style="width: 12%; margin-left: 8%; height: 40%;"></span>
-                  <span class="h-bar" style="width: 22%; margin-left: 8%; height: 58%;"></span>
-                  <span class="h-coral" style="width: 8%; margin-left: 4%; height: 78%;"></span>
+                  <span class="h-bright" style="width: 12%; margin-left: 8%; height: 40%"></span>
+                  <span class="h-bar" style="width: 22%; margin-left: 8%; height: 58%"></span>
+                  <span class="h-coral" style="width: 8%; margin-left: 4%; height: 78%"></span>
                 </div>
               </div>
             </article>
 
-            <article class="bento-card reveal" style="--d:.12s">
+            <article class="bento-card reveal" style="--d: 0.12s">
               <div class="feature-icon" aria-hidden="true">
                 ⌁
               </div>
-              <div class="feature-tag" style="margin-top: 24px;">
+              <div class="feature-tag" style="margin-top: 24px">
                 LOG FROM ANYTHING
               </div>
-              <h3 style="font-family: var(--display); font-size: 20px; font-weight: 600; margin: 12px 0 0;">
+              <h3
+                style="
+                  font-family: var(--display);
+                  font-size: 20px;
+                  font-weight: 600;
+                  margin: 12px 0 0;
+                "
+              >
                 If it can POST, it can log.
               </h3>
-              <p style="font-size: 13px; color: var(--muted); margin-top: 12px; line-height: 1.7;">
+              <p style="font-size: 13px; color: var(--muted); margin-top: 12px; line-height: 1.7">
                 NDJSON over HTTP: curl, Vector, Fluent Bit, the Node and PHP SDKs, or your own
                 two-line fetch. No agents, no sidecars, no lock-in.
               </p>
             </article>
 
-            <article class="bento-card reveal" style="--d:.18s">
+            <article class="bento-card reveal" style="--d: 0.18s">
               <div class="feature-icon" aria-hidden="true">
                 &#123; &#125;
               </div>
-              <div class="feature-tag" style="margin-top: 24px;">
+              <div class="feature-tag" style="margin-top: 24px">
                 STORAGE YOU CHOOSE
               </div>
-              <h3 style="font-family: var(--display); font-size: 20px; font-weight: 600; margin: 12px 0 0;">
+              <h3
+                style="
+                  font-family: var(--display);
+                  font-size: 20px;
+                  font-weight: 600;
+                  margin: 12px 0 0;
+                "
+              >
                 One database, multiple flavours.
               </h3>
-              <p style="font-size: 13px; color: var(--muted); margin-top: 12px; line-height: 1.7;">
+              <p style="font-size: 13px; color: var(--muted); margin-top: 12px; line-height: 1.7">
                 SQLite on your own box, or hosted Turso/libSQL over the network. Same schema, same
                 queries, same app — pick what fits.
               </p>
             </article>
 
-            <article class="bento-card bento-md reveal" style="--d:.21s">
+            <article class="bento-card bento-md reveal" style="--d: 0.21s">
               <div class="feature-icon" aria-hidden="true">
                 ⌂
               </div>
-              <div class="feature-tag" style="margin-top: 24px;">
+              <div class="feature-tag" style="margin-top: 24px">
                 YOURS TO RUN
               </div>
-              <h3 style="font-family: var(--display); font-size: 20px; font-weight: 600; margin: 12px 0 0;">
+              <h3
+                style="
+                  font-family: var(--display);
+                  font-size: 20px;
+                  font-weight: 600;
+                  margin: 12px 0 0;
+                "
+              >
                 No phone-home.
               </h3>
-              <p style="font-size: 13px; color: var(--muted); margin-top: 12px; max-width: 34rem; line-height: 1.7;">
+              <p
+                style="
+                  font-size: 13px;
+                  color: var(--muted);
+                  margin-top: 12px;
+                  max-width: 34rem;
+                  line-height: 1.7;
+                "
+              >
                 Your logs stay on the box you rent. No telemetry, no account, no lock-in — bring
                 your own VPS, keep your own data.
               </p>
-              <div style="display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: auto; padding-top: 20px; font-size: 11px; color: var(--faint);">
-                <span style="display: flex; align-items: center; gap: 8px;">
+              <div
+                style="
+                  display: flex;
+                  flex-wrap: wrap;
+                  gap: 10px 22px;
+                  margin-top: auto;
+                  padding-top: 20px;
+                  font-size: 11px;
+                  color: var(--faint);
+                "
+              >
+                <span style="display: flex; align-items: center; gap: 8px">
                   <span class="tick">✓</span> one volume
                 </span>
-                <span style="display: flex; align-items: center; gap: 8px;">
+                <span style="display: flex; align-items: center; gap: 8px">
                   <span class="tick">✓</span> optional S3 snapshots &amp; archive
                 </span>
-                <span style="display: flex; align-items: center; gap: 8px;">
+                <span style="display: flex; align-items: center; gap: 8px">
                   <span class="tick">✓</span> no telemetry
                 </span>
               </div>
             </article>
 
-            <article class="bento-card bento-wide reveal" style="--d:.27s">
+            <article class="bento-card bento-wide reveal" style="--d: 0.27s">
               <div>
                 <div class="feature-tag">ALERTS THAT DON'T CRY WOLF</div>
-                <h3 style="font-family: var(--display); font-size: 24px; font-weight: 600; margin: 16px 0 0;">
+                <h3
+                  style="
+                    font-family: var(--display);
+                    font-size: 24px;
+                    font-weight: 600;
+                    margin: 16px 0 0;
+                  "
+                >
                   Match, spike, or silence.
                 </h3>
-                <p style="font-size: 13px; color: var(--muted); margin-top: 12px; max-width: 28rem; line-height: 1.7;">
+                <p
+                  style="
+                    font-size: 13px;
+                    color: var(--muted);
+                    margin-top: 12px;
+                    max-width: 28rem;
+                    line-height: 1.7;
+                  "
+                >
                   Watch for <span style="color: var(--text)">level:fatal</span>, alert when error
                   rates spike, or get pinged when your cron goes quiet. Cooldowns and auto-resolve
                   keep it calm. Deliver to webhooks, Discord, Slack, Telegram, ntfy, Gotify,
                   Pushover, or email (SMTP, Resend, Plunk).
                 </p>
-                <a href="/alerts/" class="text-link" style="margin-top: 20px;">
+                <a href="/alerts/" class="text-link" style="margin-top: 20px">
                   Explore monitors &amp; alerts <span aria-hidden="true">↗</span>
                 </a>
               </div>
@@ -397,22 +523,30 @@ const latestVersion = releases.latest?.version ?? "0.5.0";
       <section
         id="install"
         class="relative"
-        style="padding: 96px 0; border-top: 1px solid rgba(255,255,255,0.05);"
+        style="padding: 96px 0; border-top: 1px solid rgba(255, 255, 255, 0.05)"
       >
         <div class="wrap">
-          <div class="reveal" style="text-align: center; max-width: 42rem; margin: 0 auto 48px;">
-            <div class="section-kicker" style="justify-content: center;">
+          <div class="reveal" style="text-align: center; max-width: 42rem; margin: 0 auto 48px">
+            <div class="section-kicker" style="justify-content: center">
               <span style="color: var(--gold)">02</span> / quickstart
             </div>
-            <h2 style="font-family: var(--display); font-weight: 700; font-size: clamp(2rem, 4.5vw, 3.4rem); line-height: 1.15; margin: 16px 0 0;">
+            <h2
+              style="
+                font-family: var(--display);
+                font-weight: 700;
+                font-size: clamp(2rem, 4.5vw, 3.4rem);
+                line-height: 1.15;
+                margin: 16px 0 0;
+              "
+            >
               Logs flowing in <span style="color: var(--gold)">two minutes.</span>
             </h2>
-            <p style="font-size: 13px; color: var(--muted); margin-top: 16px;">
+            <p style="font-size: 13px; color: var(--muted); margin-top: 16px">
               Pick how you ship. No account, no vendor — it's your server.
             </p>
           </div>
 
-          <div class="reveal code-shell" style="--d:.1s; max-width: 56rem; margin: 0 auto;">
+          <div class="reveal code-shell" style="--d: 0.1s; max-width: 56rem; margin: 0 auto">
             <div class="code-topbar">
               <div class="window-dots" aria-hidden="true">
                 <span></span>
@@ -480,8 +614,7 @@ const latestVersion = releases.latest?.version ?? "0.5.0";
     -e KINGLET_BASE_URL=http://localhost:8080 \
     ghcr.io/rushlightlab/kinglet:latest
 
-<span class="c-com"># first boot: read the generated admin password</span>
-<span class="c-punc">$</span> docker exec kinglet cat /data/admin-password.txt
+<span class="c-com"># first boot: create the administrator on the setup screen</span>
 
 <span class="c-ok">✓</span> <span class="c-dim">open http://localhost:8080, then create an ingest key in Settings → Projects</span></code></pre>
               </div>
@@ -524,11 +657,11 @@ $kinglet-&gt;info(<span class="c-str">'user signed in'</span>, [<span class="c-s
             <div class="code-footbar">
               <span>
                 <span style="color: var(--gold)">↳</span> one NDJSON request per batch — or use the{" "}
-                <a href="/node-sdk/" style="color: var(--text); text-decoration: underline;">
+                <a href="/node-sdk/" style="color: var(--text); text-decoration: underline">
                   Node SDK
                 </a>{" "}
                 /{" "}
-                <a href="/php-sdk/" style="color: var(--text); text-decoration: underline;">
+                <a href="/php-sdk/" style="color: var(--text); text-decoration: underline">
                   PHP SDK
                 </a>
               </span>
@@ -541,16 +674,16 @@ $kinglet-&gt;info(<span class="c-str">'user signed in'</span>, [<span class="c-s
       <section
         id="metrics"
         class="relative"
-        style="padding: 80px 0; border-top: 1px solid rgba(255,255,255,0.05);"
+        style="padding: 80px 0; border-top: 1px solid rgba(255, 255, 255, 0.05)"
       >
         <div class="wrap">
-          <div class="reveal" style="text-align: center; margin-bottom: 48px;">
-            <div class="section-kicker" style="justify-content: center;">
+          <div class="reveal" style="text-align: center; margin-bottom: 48px">
+            <div class="section-kicker" style="justify-content: center">
               <span style="color: var(--gold)">03</span> / by the numbers
             </div>
           </div>
           <div class="stats-grid">
-            <div class="stat-cell reveal" style="--d:.05s">
+            <div class="stat-cell reveal" style="--d: 0.05s">
               <div class="stat-num">
                 <span class="counter" data-target="200">
                   0
@@ -559,7 +692,7 @@ $kinglet-&gt;info(<span class="c-str">'user signed in'</span>, [<span class="c-s
               </div>
               <div class="stat-label">idle memory</div>
             </div>
-            <div class="stat-cell reveal" style="--d:.11s">
+            <div class="stat-cell reveal" style="--d: 0.11s">
               <div class="stat-num">
                 <span class="counter" data-target="3">
                   0
@@ -568,7 +701,7 @@ $kinglet-&gt;info(<span class="c-str">'user signed in'</span>, [<span class="c-s
               </div>
               <div class="stat-label">events sustained on 1 vCPU</div>
             </div>
-            <div class="stat-cell reveal" style="--d:.17s">
+            <div class="stat-cell reveal" style="--d: 0.17s">
               <div class="stat-num">
                 <span class="counter" data-target="0">
                   0
@@ -576,7 +709,7 @@ $kinglet-&gt;info(<span class="c-str">'user signed in'</span>, [<span class="c-s
               </div>
               <div class="stat-label">external services required</div>
             </div>
-            <div class="stat-cell reveal" style="--d:.23s">
+            <div class="stat-cell reveal" style="--d: 0.23s">
               <div class="stat-num">
                 <span class="counter" data-target="10">
                   0
@@ -588,7 +721,14 @@ $kinglet-&gt;info(<span class="c-str">'user signed in'</span>, [<span class="c-s
           </div>
           <p
             class="reveal"
-            style="text-align: center; max-width: 40rem; margin: 28px auto 0; font-size: 11px; line-height: 1.8; color: var(--faint);"
+            style="
+              text-align: center;
+              max-width: 40rem;
+              margin: 28px auto 0;
+              font-size: 11px;
+              line-height: 1.8;
+              color: var(--faint);
+            "
           >
             Measured in Docker with ~200-byte events: 1 vCPU / 512 MB sustains 3,000 events/s with
             five dashboard users active (6,000 with word search), peaking near 300 MB; ~0.55 GB of
@@ -600,25 +740,56 @@ $kinglet-&gt;info(<span class="c-str">'user signed in'</span>, [<span class="c-s
       <!-- ============ FINAL CTA ============ -->
       <section
         class="final-cta relative"
-        style="padding: 112px 0; border-top: 1px solid rgba(255,255,255,0.05); overflow: hidden;"
+        style="padding: 112px 0; border-top: 1px solid rgba(255, 255, 255, 0.05); overflow: hidden"
       >
         <div class="cta-glow" aria-hidden="true"></div>
         <div
           class="reveal"
-          style="position: relative; max-width: 56rem; margin: 0 auto; padding: 0 1.5rem; text-align: center;"
+          style="
+            position: relative;
+            max-width: 56rem;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            text-align: center;
+          "
         >
-          <div class="section-kicker" style="justify-content: center;">
+          <div class="section-kicker" style="justify-content: center">
             <span style="color: var(--gold)">//</span> ready when you are
           </div>
-          <h2 style="font-family: var(--display); font-weight: 700; font-size: clamp(2.4rem, 6vw, 5rem); line-height: 1.02; margin: 24px 0 0;">
+          <h2
+            style="
+              font-family: var(--display);
+              font-weight: 700;
+              font-size: clamp(2.4rem, 6vw, 5rem);
+              line-height: 1.02;
+              margin: 24px 0 0;
+            "
+          >
             Stop scrolling.
             <br />
             <span style="color: var(--gold)">Start ruling.</span>
           </h2>
-          <p style="font-size: 14px; color: var(--muted); margin: 24px auto 0; max-width: 28rem; line-height: 1.7;">
+          <p
+            style="
+              font-size: 14px;
+              color: var(--muted);
+              margin: 24px auto 0;
+              max-width: 28rem;
+              line-height: 1.7;
+            "
+          >
             Point Kinglet at your apps tonight. It's yours.
           </p>
-          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin-top: 36px;">
+          <div
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              align-items: center;
+              justify-content: center;
+              gap: 12px;
+              margin-top: 36px;
+            "
+          >
             <a href="/quickstart/" class="btn-primary btn-lg">
               Deploy it yourself <span aria-hidden="true">↗</span>
             </a>
@@ -631,7 +802,7 @@ $kinglet-&gt;info(<span class="c-str">'user signed in'</span>, [<span class="c-s
               View on GitHub <span aria-hidden="true">→</span>
             </a>
           </div>
-          <div class="cmd-bar cmd-bar-stack" style="margin: 40px auto 0; max-width: 34rem;">
+          <div class="cmd-bar cmd-bar-stack" style="margin: 40px auto 0; max-width: 34rem">
             <pre class="cmd-pre"><code><span style="color: var(--gold)">$</span> docker run -d --name kinglet \
   -p 8080:3000 -v kinglet-data:/data \
   -e KINGLET_BASE_URL=http://localhost:8080 \
@@ -651,12 +822,12 @@ $kinglet-&gt;info(<span class="c-str">'user signed in'</span>, [<span class="c-s
     <!-- ============ FOOTER ============ -->
     <footer
       class="relative"
-      style="border-top: 1px solid rgba(255,255,255,0.06); background: var(--bg);"
+      style="border-top: 1px solid rgba(255, 255, 255, 0.06); background: var(--bg)"
     >
-      <div class="wrap" style="padding-top: 56px; padding-bottom: 56px;">
+      <div class="wrap" style="padding-top: 56px; padding-bottom: 56px">
         <div class="footer-grid">
           <div>
-            <a href="/" class="brand" style="display: inline-flex; align-items: center; gap: 10px;">
+            <a href="/" class="brand" style="display: inline-flex; align-items: center; gap: 10px">
               <svg viewBox="5 -2 88 88" width="20" height="20" aria-hidden="true">
                 <path
                   fill="#fbbf24"
@@ -664,11 +835,19 @@ $kinglet-&gt;info(<span class="c-str">'user signed in'</span>, [<span class="c-s
                   d="M91 38 80 43.5C80 50 76 57 70 62 59 72 43 73 32 67L8 52.5l3.5-3L7 43.5 30 54C36 44 45 32 54 30l1-13 5 6 4-10 4 9.5 5-6.5 1 12.5c3 1 5 3.5 6 6zM69 36a2.4 2.4 0 1 0 0 .01z"
                 />
               </svg>
-              <span class="brand-name" style="font-size: 16px;">
+              <span class="brand-name" style="font-size: 16px">
                 KINGLET
               </span>
             </a>
-            <p style="font-size: 12px; color: var(--faint); margin: 16px 0 0; max-width: 18rem; line-height: 1.7;">
+            <p
+              style="
+                font-size: 12px;
+                color: var(--faint);
+                margin: 16px 0 0;
+                max-width: 18rem;
+                line-height: 1.7;
+              "
+            >
               Small. Light. King. Self-hosted logs for apps that ship.
             </p>
           </div>
@@ -723,12 +902,25 @@ $kinglet-&gt;info(<span class="c-str">'user signed in'</span>, [<span class="c-s
             </a>
           </div>
         </div>
-        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.06); font-size: 11px; color: var(--faint);">
+        <div
+          style="
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 11px;
+            color: var(--faint);
+          "
+        >
           <span>© 2026 Kinglet contributors · MIT</span>
           <a
             href="#top"
             class="footer-link"
-            style="display: inline-flex; align-items: center; gap: 6px;"
+            style="display: inline-flex; align-items: center; gap: 6px"
           >
             Back to top ↑
           </a>

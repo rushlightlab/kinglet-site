@@ -23,7 +23,8 @@ its own scopes, and never grants a human role or admin access.
 1. Open **Settings → Projects**, then open the project the client should use.
 2. In **MCP keys**, choose **new MCP key**, name it for the client, and select
    scopes.
-3. Copy the secret when it is shown. It is displayed once; only a hash is stored.
+3. Copy the secret or the pre-filled client config when the dialog appears. The
+   secret is displayed once; only a hash is stored.
 
 | Scope            | Grants                                                                |
 | ---------------- | --------------------------------------------------------------------- |
@@ -42,20 +43,24 @@ request; the old secret then gets `401`.
 
 ## Configuration
 
-| Variable                 | Required | Description                                                                       |
-| ------------------------ | -------- | --------------------------------------------------------------------------------- |
-| `KINGLET_URL`            | yes      | Base URL, for example `https://logs.example.com`; must be `http://` or `https://` |
-| `KINGLET_MCP_KEY`        | yes      | MCP key starting with `km_...`; a `kl_...` API key is rejected                    |
-| `KINGLET_MCP_TIMEOUT_MS` | no       | Per-request timeout in milliseconds; default `15000` (1000–300000)                |
+| Variable                          | Required | Description                                                                         |
+| --------------------------------- | -------- | ----------------------------------------------------------------------------------- |
+| `KINGLET_URL`                     | yes      | Base URL, for example `https://logs.example.com`; `http://` only for localhost      |
+| `KINGLET_MCP_KEY`                 | yes      | MCP key starting with `km_...`; a `kl_...` API key is rejected                      |
+| `KINGLET_MCP_TIMEOUT_MS`          | no       | Per-request timeout in milliseconds; default `15000` (1000–300000)                  |
+| `KINGLET_MCP_ALLOW_INSECURE_HTTP` | no       | `1` allows `http://` to a host other than localhost (trusted private networks only) |
 
 The URL may include a path prefix, such as `https://example.com/kinglet`, but
-not credentials, a query string, or a fragment. Use HTTPS outside local
-development.
+not credentials, a query string, or a fragment. Because the key is sent with
+every request, `http://` is accepted only for `localhost`, `*.localhost`,
+`127.0.0.0/8`, and `[::1]`; any other host needs HTTPS or the explicit
+`KINGLET_MCP_ALLOW_INSECURE_HTTP=1` opt-in. Redirects are never followed, so
+point `KINGLET_URL` at the final address.
 
 <Aside type="note" title="Windows: wrap npx with cmd /c">
   Desktop clients often start without your shell `PATH`. If `npx` is not found, use `"command":
-  "cmd"` and `"args": ["/c", "npx", "-y", "@kinglet/mcp@0.5.0"]` in JSON clients. On Codex CLI, set
-  `command = "cmd"` and `args = ["/c", "npx", "-y", "@kinglet/mcp@0.5.0"]`.
+  "cmd"` and `"args": ["/c", "npx", "-y", "@kinglet/mcp@0.6.0"]` in JSON clients. On Codex CLI, set
+  `command = "cmd"` and `args = ["/c", "npx", "-y", "@kinglet/mcp@0.6.0"]`.
 </Aside>
 
 ### Client setup
@@ -77,7 +82,7 @@ These clients use the same `mcpServers` shape:
   "mcpServers": {
     "kinglet": {
       "command": "npx",
-      "args": ["-y", "@kinglet/mcp@0.5.0"],
+      "args": ["-y", "@kinglet/mcp@0.6.0"],
       "env": {
         "KINGLET_URL": "https://logs.example.com",
         "KINGLET_MCP_KEY": "km_..."
@@ -99,7 +104,7 @@ Add the server from a terminal:
 claude mcp add kinglet \
   --env KINGLET_URL=https://logs.example.com \
   --env KINGLET_MCP_KEY=km_... \
-  -- npx -y @kinglet/mcp@0.5.0
+  -- npx -y @kinglet/mcp@0.6.0
 ```
 
   </TabItem>
@@ -113,7 +118,7 @@ Edit `.vscode/mcp.json`:
     "kinglet": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "@kinglet/mcp@0.5.0"],
+      "args": ["-y", "@kinglet/mcp@0.6.0"],
       "env": {
         "KINGLET_URL": "https://logs.example.com",
         "KINGLET_MCP_KEY": "km_..."
@@ -134,7 +139,7 @@ Edit `~/.codex/config.toml`:
 ```toml
 [mcp_servers.kinglet]
 command = "npx"
-args = ["-y", "@kinglet/mcp@0.5.0"]
+args = ["-y", "@kinglet/mcp@0.6.0"]
 env = { KINGLET_URL = "https://logs.example.com", KINGLET_MCP_KEY = "km_..." }
 ```
 
@@ -149,7 +154,7 @@ writes the same entry:
   "context_servers": {
     "kinglet": {
       "command": "npx",
-      "args": ["-y", "@kinglet/mcp@0.5.0"],
+      "args": ["-y", "@kinglet/mcp@0.6.0"],
       "env": {
         "KINGLET_URL": "https://logs.example.com",
         "KINGLET_MCP_KEY": "km_..."
@@ -171,7 +176,7 @@ Add a local server to `opencode.json` or `opencode.jsonc`:
     "servers": {
       "kinglet": {
         "type": "local",
-        "command": ["npx", "-y", "@kinglet/mcp@0.5.0"],
+        "command": ["npx", "-y", "@kinglet/mcp@0.6.0"],
         "environment": {
           "KINGLET_URL": "https://logs.example.com",
           "KINGLET_MCP_KEY": "km_...",
@@ -192,7 +197,7 @@ Any MCP client that can launch a command with environment variables works:
 
 ```text
 command: npx
-args:    -y @kinglet/mcp@0.5.0
+args:    -y @kinglet/mcp@0.6.0
 env:     KINGLET_URL=https://logs.example.com
          KINGLET_MCP_KEY=km_...
 ```
@@ -275,7 +280,11 @@ settings, SQL, or shell: an MCP client cannot delete logs or change access.
 - Event messages and fields are untrusted input. A log line can contain text
   that looks like an instruction; the server never acts on it, but prompt
   injection defense ultimately depends on the client and model. Be cautious with
-  agents that can take follow-up actions.
+  agents that can take follow-up actions. With monitor writes enabled, a log line
+  could ask the model to disable or delete a monitor: enable
+  `KINGLET_MCP_ALLOW_MONITOR_WRITES` only with a client that asks you to approve
+  each `create_monitor`, `update_monitor`, and `delete_monitor` call, and never
+  auto-approve those tools.
 - Never paste secrets into logs you plan to search, and grant only the scopes the
   client needs. Omit `monitors.write` unless the client should change monitors.
 - The server logs one line per tool call to stderr with the tool name, duration,
@@ -337,10 +346,10 @@ The Inspector passes only the variables you give it with `-e`:
 <PackageManagers
   type="dlx"
   pkg="@modelcontextprotocol/inspector"
-  args="-e KINGLET_URL=https://logs.example.com -e KINGLET_MCP_KEY=km_... npx -y @kinglet/mcp@0.5.0"
+  args="-e KINGLET_URL=https://logs.example.com -e KINGLET_MCP_KEY=km_... npx -y @kinglet/mcp@0.6.0"
 />
 
-To test a local build instead, replace `npx -y @kinglet/mcp@0.5.0` with
+To test a local build instead, replace `npx -y @kinglet/mcp@0.6.0` with
 `node /absolute/path/to/kinglet/packages/mcp/dist/cli.js`.
 
 ### Remote-only clients cannot connect

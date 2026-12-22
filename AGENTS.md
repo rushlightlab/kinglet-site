@@ -7,7 +7,7 @@ request from the user, ask first.
 
 ## TL;DR
 
-- Node **26+**, pnpm **12.21.0** (see `package.json`; Node is pinned in
+- Node **26+**, pnpm **12.30.1** (see `package.json`; Node is pinned in
   `.nvmrc`).
 - Never push, merge, deploy, change Cloudflare/Wrangler settings, or rotate
   secrets without explicit user approval.

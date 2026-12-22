@@ -23,8 +23,8 @@ a fresh server, or the platform you already have.
 
 ## What every deployment needs
 
-- **A volume at `/data`.** It holds the SQLite database, the generated auth
-  secret, and the generated admin password. Without it, a redeploy starts empty.
+- **A volume at `/data`.** It holds the SQLite database and the generated auth
+  secret. Without it, a redeploy starts empty.
 - **Port `3000` inside the container.** Map or route to it; change it only with
   `KINGLET_PORT`.
 - **`KINGLET_BASE_URL`** set to the exact origin in the browser, such as
@@ -35,7 +35,7 @@ a fresh server, or the platform you already have.
   channels can't be added.
 - **TLS in front of Kinglet** for anything beyond localhost, with
   `KINGLET_TRUSTED_PROXIES` set to that proxy only.
-- **A pinned version tag**, such as `:0.5.0`. Images are published as `:X.Y.Z`,
+- **A pinned version tag**, such as `:0.6.0`. Images are published as `:X.Y.Z`,
   `:X.Y`, and `:latest`; `:latest` moves with each release.
 
 The full list of variables is in the
@@ -48,9 +48,13 @@ The full list of variables is in the
 
 ## First sign-in
 
-On first boot Kinglet creates an administrator from `KINGLET_ADMIN_EMAIL`
-(default `admin@kinglet.local`) and `KINGLET_ADMIN_PASSWORD`. If you leave the
-password unset, a generated one is printed to the container logs and written to
-`/data/admin-password.txt`. Both variables are ignored once an administrator
-exists. After signing in, create an API key and send a first event as shown in
-the [Quickstart](/quickstart/#3-send-your-first-event).
+On first boot on a fresh database (zero users), the UI shows a setup screen
+where you choose the first administrator's email and password. If you prefer to
+create it from the environment — recommended before exposing a new public
+instance so nobody else can claim setup first — set both `KINGLET_ADMIN_EMAIL`
+and `KINGLET_ADMIN_PASSWORD` before the first boot and Kinglet creates it
+automatically; these variables are ignored once an active administrator exists.
+Recovering an existing database that has users but no active administrator also
+requires setting both variables and restarting. After signing in, create an API
+key and send a first event as shown in the
+[Quickstart](/quickstart/#3-send-your-first-event).

@@ -19,18 +19,24 @@ accounts.
 
 ## First boot
 
-When no active administrator exists — first boot, recovery from a database with
-no admin account, or when every existing administrator is disabled — Kinglet
-creates or promotes (and re-enables) one:
+On a fresh database with no users, Kinglet either creates the first
+administrator from the environment or asks for one on the first-run setup
+screen:
 
-| Env var                  | Default               | Notes                                                                  |
-| ------------------------ | --------------------- | ---------------------------------------------------------------------- |
-| `KINGLET_ADMIN_EMAIL`    | `admin@kinglet.local` | login identifier                                                       |
-| `KINGLET_ADMIN_PASSWORD` | _(generated)_         | printed once; written to `admin-password.txt` only for local databases |
+| Env var                  | Default | Notes                                                    |
+| ------------------------ | ------- | -------------------------------------------------------- |
+| `KINGLET_ADMIN_EMAIL`    | —       | login identifier; must be set together with the password |
+| `KINGLET_ADMIN_PASSWORD` | —       | password; must be set together with the email            |
 
-These only apply when no administrator exists — changing them while an admin is
-present does nothing. If an account with the configured email already exists, it
-is promoted and keeps its current password. The administrator cannot be deleted.
+If both variables are set, Kinglet creates that administrator at boot (or
+promotes and re-enables an existing account with that email, keeping its current
+password). If either is unset on a fresh database, the UI shows a setup screen
+where you create the administrator once; setup closes as soon as any user
+exists. Recovering an existing database that has users but no active
+administrator requires setting **both** variables and restarting — public setup
+never reopens on a populated database. These variables only apply when no active
+administrator exists — changing them while an admin is present does nothing.
+The administrator cannot be deleted.
 
 ## Passwords
 

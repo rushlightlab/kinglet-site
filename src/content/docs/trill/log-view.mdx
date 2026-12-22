@@ -67,6 +67,11 @@ is active) keeps the newest event in view. The optional refresh rate in the time
 picker (off by default) re-queries the window every 15 seconds, 1 minute, or 5
 minutes, and rescales with the window.
 
+Your time window, refresh rate, **Live**, and **Follow** settings are saved in
+this browser's `localStorage` and restored on reload or in a new tab; signing
+out clears them along with saved searches. Exact start and end times from a
+shared URL apply only to that URL and are not persisted.
+
 ## Histogram
 
 The histogram shows event volume over the window, stacked by level, for the
