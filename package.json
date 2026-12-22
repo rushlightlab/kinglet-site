@@ -3,7 +3,7 @@
   "version": "0.3.0",
   "private": true,
   "description": "Docs and landing page for Kinglet — small. light. king.",
-  "packageManager": "pnpm@12.21.0",
+  "packageManager": "pnpm@12.30.1",
   "engines": {
     "node": ">=26"
   },
@@ -20,16 +20,16 @@
     "format:check": "oxfmt --check . --threads=1"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.6",
-    "@astrojs/starlight": "^0.43.1",
-    "@fontsource-variable/jetbrains-mono": "^5.3.0",
-    "@fontsource/chakra-petch": "^5.3.0",
-    "astro": "^7.4.13"
+    "@astrojs/sitemap": "^3.7.8",
+    "@astrojs/starlight": "^0.43.4",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource/chakra-petch": "^5.3.1",
+    "astro": "^7.5.3"
   },
   "devDependencies": {
-    "@astrojs/compiler-rs": "^0.5.3",
-    "@oxlint/plugins": "1.94.0",
-    "oxfmt": "0.79.0",
-    "oxlint": "1.94.0"
+    "@astrojs/compiler-rs": "^0.6.0",
+    "@oxlint/plugins": "1.99.0",
+    "oxfmt": "0.84.0",
+    "oxlint": "1.99.0"
   }
 }

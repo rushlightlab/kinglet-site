@@ -5,8 +5,8 @@
 # Node line, so the version file is what makes the deployed build use Node 26.
 FROM node:26.13.1-bookworm-slim AS build
 WORKDIR /site
-RUN npm install -g pnpm@12.21.0
-COPY package.json pnpm-lock.yaml ./
+RUN npm install -g pnpm@12.30.1
+COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
 RUN --mount=type=cache,id=kinglet-site-pnpm-store,target=/root/.local/share/pnpm/store \
     pnpm install --frozen-lockfile
 COPY . .
