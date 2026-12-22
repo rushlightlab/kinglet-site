@@ -34,15 +34,15 @@ cookies, origin checks, and alert links depend on it.
 
 ### Auth, secrets & access
 
-| Env var                            | Default                   | What it does                                                                     |
-| ---------------------------------- | ------------------------- | -------------------------------------------------------------------------------- |
-| `BETTER_AUTH_SECRET`               | _(generated in data dir)_ | Session secret (legacy: `KINGLET_AUTH_SECRET`); required with a remote database  |
-| `KINGLET_SECRET_KEY`               | —                         | Encrypts stored channel secrets; required to add or change notification channels |
-| `KINGLET_TRUSTED_PROXIES`          | —                         | CIDRs allowed to set `X-Forwarded-For`                                           |
-| `KINGLET_ADMIN_EMAIL`              | `admin@kinglet.local`     | Bootstrap administrator email (when no active administrator exists)              |
-| `KINGLET_ADMIN_PASSWORD`           | _(generated)_             | Bootstrap administrator password (when no active administrator exists)           |
-| `KINGLET_SESSION_DAYS`             | `30`                      | Web session lifetime                                                             |
-| `KINGLET_MCP_ALLOW_MONITOR_WRITES` | —                         | Allow MCP keys to create/update/delete monitors; off by default                  |
+| Env var                            | Default                   | What it does                                                                                 |
+| ---------------------------------- | ------------------------- | -------------------------------------------------------------------------------------------- |
+| `BETTER_AUTH_SECRET`               | _(generated in data dir)_ | Session secret (legacy: `KINGLET_AUTH_SECRET`); required with a remote database              |
+| `KINGLET_SECRET_KEY`               | —                         | Encrypts stored channel secrets; required to add or change notification channels             |
+| `KINGLET_TRUSTED_PROXIES`          | —                         | CIDRs allowed to set `X-Forwarded-For`                                                       |
+| `KINGLET_ADMIN_EMAIL`              | —                         | Bootstrap administrator email; set with `KINGLET_ADMIN_PASSWORD` to create the admin at boot |
+| `KINGLET_ADMIN_PASSWORD`           | —                         | Bootstrap administrator password; set with `KINGLET_ADMIN_EMAIL` to create the admin at boot |
+| `KINGLET_SESSION_DAYS`             | `30`                      | Web session lifetime                                                                         |
+| `KINGLET_MCP_ALLOW_MONITOR_WRITES` | —                         | Allow MCP keys to create/update/delete monitors; off by default                              |
 
 ### Retention & caps
 

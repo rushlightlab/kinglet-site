@@ -480,8 +480,7 @@ const latestVersion = releases.latest?.version ?? "0.5.0";
     -e KINGLET_BASE_URL=http://localhost:8080 \
     ghcr.io/rushlightlab/kinglet:latest
 
-<span class="c-com"># first boot: read the generated admin password</span>
-<span class="c-punc">$</span> docker exec kinglet cat /data/admin-password.txt
+<span class="c-com"># first boot: create the administrator on the setup screen</span>
 
 <span class="c-ok">✓</span> <span class="c-dim">open http://localhost:8080, then create an ingest key in Settings → Projects</span></code></pre>
               </div>

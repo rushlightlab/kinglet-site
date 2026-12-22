@@ -54,10 +54,11 @@ pnpm install
 pnpm dev
 ```
 
-The API listens on `:3000` and the UI on `:5173` (Vite, proxying `/v1` and
-`/api/auth`). The
-development API stores its database in `apps/api/data/`, and the generated admin
-password in `apps/api/data/admin-password.txt`. Sign in at
+The API listens on `:3000` and the UI on `:5173` (Vite, proxying `/v1`,
+`/api/auth`, and `/api/setup`). The development API stores its database in
+`apps/api/data/`. On first boot with no users, the UI shows an onboarding screen
+where you create the first admin account; set `KINGLET_ADMIN_EMAIL` and
+`KINGLET_ADMIN_PASSWORD` before the first run to create it at boot instead. Open
 `http://localhost:5173`.
 
 If port 3000 is taken, move both servers:

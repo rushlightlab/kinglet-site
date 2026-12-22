@@ -69,8 +69,10 @@ Open **Domains → Add Domain**: your host, container port `3000`, HTTPS on, and
 
 ### 5. Deploy
 
-Click **Deploy**. If you left the admin password unset, the generated one is in
-the service logs from the first boot.
+Click **Deploy** and open the domain. On first boot, create the administrator on
+the setup screen (or set both `KINGLET_ADMIN_EMAIL` and `KINGLET_ADMIN_PASSWORD`
+before deploying to create it at boot instead — recommended for public
+deployments so nobody else can claim the setup screen first).
 
 Redeploy after any change to the environment, domain, or compose file; running
 containers do not pick up changes until then.
